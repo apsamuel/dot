@@ -181,6 +181,8 @@ brew "go"
 brew "pkgconf"
 # Generate introspection data for GObject libraries
 brew "gobject-introspection"
+# Fast linters runner for Go
+brew "golangci-lint"
 # Deliver Go binaries as fast and easily as possible
 brew "goreleaser"
 # Terminal based graphical activity monitor inspired by gtop and vtop
@@ -473,6 +475,8 @@ brew "twilio/brew/twilio"
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
+# Application launcher and productivity software
+cask "alfred"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # Semantic code analysis engine
@@ -491,18 +495,30 @@ cask "dash"
 cask "db-browser-for-sqlite"
 # Developer platform
 cask "dotnet-sdk"
+# Cascadia Mono patched with Nerd Fonts developer icons
 cask "font-caskaydia-mono-nerd-font"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Monospaced coding font with Nerd Fonts icons
 cask "font-maple-mono-nf"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Mononoki patched with Nerd Fonts developer icons
 cask "font-mononoki-nerd-font"
+# Colour font for Unicode emoji
 cask "font-noto-color-emoji"
+# Monospaced typeface for Latin, Greek and Cyrillic
 cask "font-victor-mono"
+# Victor Mono patched with Nerd Fonts developer icons
 cask "font-victor-mono-nerd-font"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
+# Disk space cleaner that finds and deletes duplicated and similar files
+cask "gemini"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Native client for GitHub Copilot
