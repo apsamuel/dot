@@ -4,6 +4,8 @@ Pinned third-party projects and forks used by `dot`.
 
 All entries are git submodules so bootstrap remains reproducible and deterministic.
 
+For the complete recursive list with linked source URLs, checked-out versions, parent pins, and checkout state, see the [generated vendored module inventory](../docs/VENDORED_MODULES.md). Regenerate it with `bash scripts/dot-vendor-inventory.sh` from the repository root.
+
 - Root-level submodules are defined in `.gitmodules`.
 - Nested oh-my-zsh plugin/theme submodules are defined in `vendor/oh-my-zsh/.gitmodules`.
 

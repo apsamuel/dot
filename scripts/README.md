@@ -29,7 +29,7 @@ Both require `$ICLOUD` to be exported (the bootstrap step links `~/Library/Mobil
 
 ---
 
-## 🌱 [`submodule-sync.sh`](submodule-sync.sh)
+## 🌱 [`dot-submodule-sync.sh`](dot-submodule-sync.sh)
 
 Manage every submodule in the repo — both **root-level** (`vendor/oh-my-zsh`, `vendor/oh-my-tmux`, `vendor/fzf-git`, `vendor/bash-commons`, `vendor/figlet-fonts`) and **nested** (powerlevel10k, fzf-tab, F-Sy-H, navi, zsh-autosuggestions, zsh-vi-mode, zsh_codex, conda-zsh-completion under `vendor/oh-my-zsh/custom/`).
 
@@ -74,6 +74,18 @@ If your `ssh-agent` has no loaded identities, SSH-style submodule URLs (`git@git
 2. **Nested submodules** — for each submodule that itself has `.gitmodules` (notably `vendor/oh-my-zsh`), recurse into it and initialise its children.
 
 This avoids the silent partial-checkout problem of `git submodule update --init --recursive` when nested URLs need rewriting.
+
+---
+
+## Vendored module inventory
+
+Run [`dot-vendor-inventory.sh`](dot-vendor-inventory.sh) to regenerate the [recursive vendored module inventory](../docs/VENDORED_MODULES.md):
+
+```bash
+bash scripts/dot-vendor-inventory.sh
+```
+
+The generator works from any directory, using its own repository location. It runs offline and changes only the generated Markdown, not submodule checkouts or pins. The inventory includes source URLs, configured upstream remotes, linked checkout and parent-pin SHAs, version descriptions, and checkout state at every initialized depth. Regenerate after updating submodules; missing checkouts are explicitly marked and their descendants cannot be enumerated until initialized.
 
 ---
 

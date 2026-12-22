@@ -347,6 +347,8 @@ dot::static::shell vendor list                # list configured submodules
 
 ## 🌱 Open Source — Vendored as Submodules
 
+See the [generated recursive inventory](./docs/VENDORED_MODULES.md) for all vendored modules, source URLs, checked-out versions, and pinned commits. Regenerate with `bash scripts/dot-vendor-inventory.sh`.
+
 Every third-party dependency below is pinned as a git submodule under [`vendor/`](./vendor/README.md). This guarantees reproducible installs even when upstream repos move, rename, or break.
 
 | 🧩 Project                                                                | Purpose                                                                     | Location                                                |
