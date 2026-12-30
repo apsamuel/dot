@@ -69,22 +69,22 @@ List files first, search specific paths, and avoid reading generated, binary, mi
 
 The root [Makefile](Makefile) requires GNU Make 4.4+ and runs recipes with Bash strict mode. Use the smallest relevant check:
 
-| Purpose | Command |
-| --- | --- |
-| Discover supported targets | `make help` |
-| Run all module unit tests | `make test` |
-| Run one filtered module suite | `make test-module MODULE=000-a-config` |
-| Run a named module suite directly | `zsh test/modules/test_000-a-config.sh` |
-| Check shell syntax | `bash -n modules/000-a-config.sh` and `zsh -n modules/000-a-config.sh` |
-| Lint a changed shell file | `shellcheck modules/000-a-config.sh` |
-| Check Markdown formatting | `make lint-md` |
-| Format Markdown (writes all matching Markdown files) | `make format-md` |
-| Verify generated Homebrew bundles | `make brewfile-check` |
-| Verify supported dry-run flows | `make dry-run-verify` |
-| Run the read-only host/vendor health check | `make doctor` |
-| Build the Apple VM helper | `swift build -c release --package-path bin/apple-vm-helper` |
-| Compile the VS Code SBOM extension | `cd data/sbom && npm run compile` |
-| Lint the VS Code SBOM extension | `cd data/sbom && npm run lint` |
+| Purpose                                              | Command                                                                |
+| ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| Discover supported targets                           | `make help`                                                            |
+| Run all module unit tests                            | `make test`                                                            |
+| Run one filtered module suite                        | `make test-module MODULE=000-a-config`                                 |
+| Run a named module suite directly                    | `zsh test/modules/test_000-a-config.sh`                                |
+| Check shell syntax                                   | `bash -n modules/000-a-config.sh` and `zsh -n modules/000-a-config.sh` |
+| Lint a changed shell file                            | `shellcheck modules/000-a-config.sh`                                   |
+| Check Markdown formatting                            | `make lint-md`                                                         |
+| Format Markdown (writes all matching Markdown files) | `make format-md`                                                       |
+| Verify generated Homebrew bundles                    | `make brewfile-check`                                                  |
+| Verify supported dry-run flows                       | `make dry-run-verify`                                                  |
+| Run the read-only host/vendor health check           | `make doctor`                                                          |
+| Build the Apple VM helper                            | `swift build -c release --package-path bin/apple-vm-helper`            |
+| Compile the VS Code SBOM extension                   | `cd data/sbom && npm run compile`                                      |
+| Lint the VS Code SBOM extension                      | `cd data/sbom && npm run lint`                                         |
 
 `make test` runs the isolated ZSH module suites. `DOT_TEST_SHELL=bash ./test/run_unit.sh test_000-a-config` is available for portable cases; macOS's bundled Bash 3.2 is not the documented portable test target. The Python utilities and Swift package do not declare dedicated test targets; the VS Code extension declares compile and lint scripts but no test script. Do not treat manual host or VM smoke checks as unit tests.
 
@@ -94,29 +94,29 @@ The root [Makefile](Makefile) requires GNU Make 4.4+ and runs recipes with Bash 
 
 A pull request targeting `main` runs these workflows. The scheduled CodeQL run is also configured separately.
 
-| Gate | Workflow | Fails on | Run locally |
-| --- | --- | --- | --- |
-| CodeQL Advanced | `.github/workflows/codeql.yml` | A CodeQL analysis job failure; the workflow analyzes Actions, C/C++, Go, JavaScript/TypeScript, Python, Rust, and Swift. | No repository-local CodeQL command is defined. |
-| Secret Scanner (TruffleHog) | `.github/workflows/secret-scanner.yaml` | TruffleHog findings in the `verified,unknown` result classes (`--fail`). | No repository-local target is defined; the workflow runs the TruffleHog Docker image. |
+| Gate                        | Workflow                                | Fails on                                                                                                                 | Run locally                                                                           |
+| --------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| CodeQL Advanced             | `.github/workflows/codeql.yml`          | A CodeQL analysis job failure; the workflow analyzes Actions, C/C++, Go, JavaScript/TypeScript, Python, Rust, and Swift. | No repository-local CodeQL command is defined.                                        |
+| Secret Scanner (TruffleHog) | `.github/workflows/secret-scanner.yaml` | TruffleHog findings in the `verified,unknown` result classes (`--fail`).                                                 | No repository-local target is defined; the workflow runs the TruffleHog Docker image. |
 
 The workflows do not run the local unit-test, Markdown-format, Brewfile-check, or dry-run targets. Do not weaken these gates to make a change pass.
 
 ## Project Layout
 
-| Path | Purpose |
-| --- | --- |
-| `zshrc` | Runtime ZSH entry point; sources static modules, loads options, then dynamic modules. |
-| `modules/static/` | Always-loaded environment, foundation, shell, SSH, and platform helpers. |
-| `modules/NNN-*.sh` | Dynamically loaded feature modules; lexical filenames determine order. |
-| `data/zsh.yaml` | Shell runtime configuration source. |
-| `.dependencies.yml`, `bin/generate-brewfile.py`, `data/Brewfile*` | Dependency manifest, generator, and generated Homebrew bundles. |
-| `scripts/` | Internal bootstrap, deployment, dependency, and vendor-maintenance scripts. |
-| `bin/` | User-facing shell and Python tools, plus the Swift package under `apple-vm-helper/`. |
-| `test/` | Isolated shell module tests, shared harness, mocks, and separate manual smoke checks. |
-| `data/sbom/` | TypeScript VS Code extension for Syft SBOM generation and OSV.dev vulnerability queries. |
-| `docs/` | Project, bootstrap, dependency, secret, configuration, and vendor documentation. |
-| `vendor/` | Pinned Git submodules; not ordinary repository-owned source. |
-| `.github/workflows/` | CodeQL and TruffleHog workflows. |
+| Path                                                              | Purpose                                                                                  |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `zshrc`                                                           | Runtime ZSH entry point; sources static modules, loads options, then dynamic modules.    |
+| `modules/static/`                                                 | Always-loaded environment, foundation, shell, SSH, and platform helpers.                 |
+| `modules/NNN-*.sh`                                                | Dynamically loaded feature modules; lexical filenames determine order.                   |
+| `data/zsh.yaml`                                                   | Shell runtime configuration source.                                                      |
+| `.dependencies.yml`, `bin/generate-brewfile.py`, `data/Brewfile*` | Dependency manifest, generator, and generated Homebrew bundles.                          |
+| `scripts/`                                                        | Internal bootstrap, deployment, dependency, and vendor-maintenance scripts.              |
+| `bin/`                                                            | User-facing shell and Python tools, plus the Swift package under `apple-vm-helper/`.     |
+| `test/`                                                           | Isolated shell module tests, shared harness, mocks, and separate manual smoke checks.    |
+| `data/sbom/`                                                      | TypeScript VS Code extension for Syft SBOM generation and OSV.dev vulnerability queries. |
+| `docs/`                                                           | Project, bootstrap, dependency, secret, configuration, and vendor documentation.         |
+| `vendor/`                                                         | Pinned Git submodules; not ordinary repository-owned source.                             |
+| `.github/workflows/`                                              | CodeQL and TruffleHog workflows.                                                         |
 
 ## Code Conventions
 
@@ -238,19 +238,19 @@ MCP results supplement repository evidence; they do not replace reading the code
 
 ### Available context sources
 
-| Server | Use it for |
-| --- | --- |
-| `alertmanager` | Naive searches for recent alerts or incidents that may provide operational context. Treat search results as leads, not a complete incident history. |
-| `argocd` | Reading the state of GitOps-managed resources. For repositories with a `chart/` directory, inspect chart configuration alongside related service or job source, documentation, tools, and supporting artifacts; do not assume every repository contains all of these. |
-| `confluence` | Naive searches of the organization's primary documentation repository for current and historical context. Verify relevant claims against the source material returned. |
-| `firehydrant` | Incident-management context. Alerts from systems such as Alertmanager or Datadog may be promoted to incidents; use incident records and related retrospectives when available. |
-| `gcm` | Google Cloud context. Google Cloud is the primary cloud provider, and services and jobs are deployed to GKE; some resources use Oracle or AWS, so verify the actual provider from repository and tool evidence. |
-| `gcp_workspace` | Organization-wide Google documentation, including shared documents, slides, and sheets used by groups, management, or active projects. |
-| `github` | Source code, commits, issues, and pull requests. For a feature branch or pull request, compare its changes with the default branch and interpret the diff alongside relevant results from other available sources. |
-| `jira` | Work tracking. If a pull request title contains an ID matching `\[SRE-\d{4}\]`, use available search tools to inspect that Jira item's title, description, acceptance criteria, and comments. Do not infer acceptance criteria from the title alone. |
-| `kb` | Curated knowledge aggregated from sources such as Confluence, Slack, GitHub, and Google documents. Use sparingly to connect historical patterns, dependencies, and tribal knowledge to the current change; attribute useful findings to the returned material where possible. |
-| `statsapi` | MLB player, game-scheduling, statistics, and data context. It is the source of truth for MLB-specific questions; consult it sparingly and only when domain context helps assess the change at a high level. |
-| `terraform` | Infrastructure-as-code context. When changed files include `*.tf`, treat the change as intending to create or modify infrastructure, then verify the actual diff and purpose. Terraform repositories use Terraform Enterprise; investigate the available workspace, proposed-change status, and relevant environment before describing impact. Consider affected resources, projects, and engagements using evidence from other available sources. |
+| Server          | Use it for                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alertmanager`  | Naive searches for recent alerts or incidents that may provide operational context. Treat search results as leads, not a complete incident history.                                                                                                                                                                                                                                                                                                |
+| `argocd`        | Reading the state of GitOps-managed resources. For repositories with a `chart/` directory, inspect chart configuration alongside related service or job source, documentation, tools, and supporting artifacts; do not assume every repository contains all of these.                                                                                                                                                                              |
+| `confluence`    | Naive searches of the organization's primary documentation repository for current and historical context. Verify relevant claims against the source material returned.                                                                                                                                                                                                                                                                             |
+| `firehydrant`   | Incident-management context. Alerts from systems such as Alertmanager or Datadog may be promoted to incidents; use incident records and related retrospectives when available.                                                                                                                                                                                                                                                                     |
+| `gcm`           | Google Cloud context. Google Cloud is the primary cloud provider, and services and jobs are deployed to GKE; some resources use Oracle or AWS, so verify the actual provider from repository and tool evidence.                                                                                                                                                                                                                                    |
+| `gcp_workspace` | Organization-wide Google documentation, including shared documents, slides, and sheets used by groups, management, or active projects.                                                                                                                                                                                                                                                                                                             |
+| `github`        | Source code, commits, issues, and pull requests. For a feature branch or pull request, compare its changes with the default branch and interpret the diff alongside relevant results from other available sources.                                                                                                                                                                                                                                 |
+| `jira`          | Work tracking. If a pull request title contains an ID matching `\[SRE-\d{4}\]`, use available search tools to inspect that Jira item's title, description, acceptance criteria, and comments. Do not infer acceptance criteria from the title alone.                                                                                                                                                                                               |
+| `kb`            | Curated knowledge aggregated from sources such as Confluence, Slack, GitHub, and Google documents. Use sparingly to connect historical patterns, dependencies, and tribal knowledge to the current change; attribute useful findings to the returned material where possible.                                                                                                                                                                      |
+| `statsapi`      | MLB player, game-scheduling, statistics, and data context. It is the source of truth for MLB-specific questions; consult it sparingly and only when domain context helps assess the change at a high level.                                                                                                                                                                                                                                        |
+| `terraform`     | Infrastructure-as-code context. When changed files include `*.tf`, treat the change as intending to create or modify infrastructure, then verify the actual diff and purpose. Terraform repositories use Terraform Enterprise; investigate the available workspace, proposed-change status, and relevant environment before describing impact. Consider affected resources, projects, and engagements using evidence from other available sources. |
 
 ### Use tools safely and effectively
 
