@@ -1,6 +1,6 @@
 # 🌱 Frameworks
 
-`dot` does not replace shell frameworks — it **configures, vendors, and orchestrates** them. Every framework below is a pinned **git submodule** under [`vendor/`](../../vendor/README.md). Update them all in parallel with [`scripts/submodule-sync.sh`](../../scripts/README.md).
+`dot` does not replace shell frameworks — it **configures, vendors, and orchestrates** them. The vendored frameworks use pinned **git submodules** under [`vendor/`](../../vendor/README.md). Manage them with [`scripts/dot-submodule-sync.sh`](../../scripts/README.md).
 
 ---
 
@@ -85,7 +85,7 @@ Curated figlet font collection used by the `dot::output::figlet` helper.
 Every framework above is a **git submodule** so that upstream renames, archives, or breaking changes can never wreck a fresh `dot` install. Use the [submodule-sync helper](../../scripts/README.md):
 
 ```bash
-./scripts/submodule-sync.sh status     # report
-./scripts/submodule-sync.sh update     # pull latest tracked branches
-./scripts/submodule-sync.sh init       # first-time fetch
+./scripts/dot-submodule-sync.sh status     # report
+./scripts/dot-submodule-sync.sh update     # pull latest tracked branches
+./scripts/dot-submodule-sync.sh init       # first-time fetch
 ```

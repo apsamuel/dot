@@ -45,7 +45,7 @@
 | [`ivm.py`](./ivm.py)                            | Python | `vmctl` — unified VM lifecycle. Backends: UTM (`utmctl`), QEMU, Podman Machine, Apple `Virtualization.framework` (native helper or `vz` CLI). `ivm.py <backends\|list\|start\|stop\|suspend\|resume\|status\|shell> [--backend <name>]` |
 | [`ictl.py`](./ictl.py)                          | Python | iCloud / Notes / Music / MobileMeAccounts inspector and manager.                                                                                                                                                                        |
 | [`isync.py`](./isync.py)                        | Python | Reads & displays iCloud account info from `MobileMeAccounts.plist`.                                                                                                                                                                     |
-| [`applevm-helper`](./apple-vm-helper/README.md) | Swift  | Compiled Swift binary that talks directly to Apple's `Virtualization.framework`. Source under [`apple-vm-helper/`](./apple-vm-helper/). Preferred provider for `ivm.py`'s `apple` backend.                                              |
+| [`applevm-helper`](./apple-vm-helper/README.md) | Swift  | Apple backend helper; native VM launch, suspend, and resume are not implemented. See the helper guide for current behavior.                                                                                                             |
 | [`applevm-helper`](./applevm-helper)            | Binary | Built artefact (committed for convenience).                                                                                                                                                                                             |
 
 ### 🎨 Misc
@@ -61,7 +61,7 @@
 
 ## 🍎 Apple VM Helper
 
-[`applevm-helper`](./apple-vm-helper/README.md) is a compiled Swift binary that drives Apple's `Virtualization.framework` directly: start, stop, suspend, resume, status. It is the preferred provider for `ivm.py`'s `apple` backend. Build instructions live in [`apple-vm-helper/README.md`](./apple-vm-helper/README.md); the [`scripts/dot-bootstrap.sh`](../scripts/dot-bootstrap.sh) flow can build & link it for you.
+[`applevm-helper`](./apple-vm-helper/README.md) is selected by `ivm.py` when available. It is an incomplete implementation, not a full native VM lifecycle provider. Build instructions and supported behavior live in the [helper guide](./apple-vm-helper/README.md).
 
 ---
 

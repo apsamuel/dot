@@ -26,10 +26,11 @@ Set `ZDOTDIR` to this directory before launching `zsh`:
 ZDOTDIR=~/.dot/data/configs/automation zsh -i
 # or for an entire automation session
 export ZDOTDIR=~/.dot/data/configs/automation
-exec zsh
+exec zsh -i
 ```
 
-ZSH will read [`data/configs/automation/.zshrc`](.zshrc) instead of `~/.zshrc`.
+An interactive ZSH reads [`data/configs/automation/.zshrc`](.zshrc) instead
+of `~/.zshrc`. Non-interactive ZSH does not automatically read `.zshrc`.
 
 ---
 

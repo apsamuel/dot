@@ -6,12 +6,12 @@ Repository maintenance scripts. Unlike [`bin/`](../bin/README.md) (general user-
 
 ## 🚀 [`dot-bootstrap.sh`](dot-bootstrap.sh)
 
-First-run installer — installs deps, symlinks configs, vendors `oh-my-zsh` & `oh-my-tmux`, sets `TMUX_PLUGIN_MANAGER_PATH`. Supports `DOT_DRY_RUN=1` / `-n` / `--dry-run`. Idempotent — safe to re-run. Full reference: [BOOTSTRAP.md](../docs/details/BOOTSTRAP.md).
+First-run installer — configures dependencies, links, submodules and tools. Direct execution runs the pipeline; sourcing only defines functions. Full reference: [BOOTSTRAP.md](../docs/details/BOOTSTRAP.md).
 
 ```bash
-DOT_DRY_RUN=1 source ./scripts/dot-bootstrap.sh   # preview
-source ./scripts/dot-bootstrap.sh                 # apply
-DOT_INSTALL_LANG_DEPS=1 source ./scripts/dot-bootstrap.sh   # +pip/npm seed
+./scripts/dot-bootstrap.sh --dry-run
+./scripts/dot-bootstrap.sh
+DOT_INSTALL_LANG_DEPS=1 ./scripts/dot-bootstrap.sh
 ```
 
 ---
@@ -54,17 +54,20 @@ Manage every submodule in the repo — both **root-level** (`vendor/oh-my-zsh`, 
 ### 🧪 Examples
 
 ```bash
-./scripts/submodule-sync.sh status                   # full report
-./scripts/submodule-sync.sh init -j 8                # parallel first-time fetch
-./scripts/submodule-sync.sh update                   # pull latest everywhere
-./scripts/submodule-sync.sh update vendor/oh-my-zsh  # target a single path
-./scripts/submodule-sync.sh -n update                # preview only
-./scripts/submodule-sync.sh list                     # paths + URLs
+./scripts/dot-submodule-sync.sh status                   # full report
+./scripts/dot-submodule-sync.sh -j 8 init                # parallel first-time fetch
+./scripts/dot-submodule-sync.sh update                   # pull latest everywhere
+./scripts/dot-submodule-sync.sh update vendor/oh-my-zsh  # target a single path
+./scripts/dot-submodule-sync.sh -n update                # preview only
+./scripts/dot-submodule-sync.sh list                     # paths + URLs
 ```
 
 ### 🔑 SSH → HTTPS Rewriting
 
-If your `ssh-agent` has no loaded identities, SSH-style submodule URLs (`git@github.com:owner/repo.git`) are **automatically rewritten to HTTPS** (`https://github.com/owner/repo.git`) so that `init`/`update` cannot hang waiting for SSH auth. Original `.gitmodules` entries are left untouched.
+During `init`, if `ssh-agent` has no loaded identities, nested GitHub SSH
+URLs are rewritten to HTTPS in the parent submodule's Git configuration.
+The original `.gitmodules` entries are not changed. This does not cover root
+submodules or the `update` command.
 
 ### 🪆 Two-Step Nested Handling
 
@@ -125,9 +128,9 @@ Audit the host for the system dependencies catalogued in [`docs/details/DEPENDEN
 
 ## 🔗 Related
 
-| Doc                                                               | Purpose                                            |
-| ----------------------------------------------------------------- | -------------------------------------------------- |
-| [`vendor/README.md`](../vendor/README.md)                         | Inventory of vendored libraries                    |
-| [`docs/details/FRAMEWORKS.md`](../docs/details/FRAMEWORKS.md)     | Why each framework is vendored                     |
-| [`docs/details/BOOTSTRAP.md`](../docs/details/BOOTSTRAP.md)       | First-run flow that calls into `submodule-sync.sh` |
-| [`docs/details/DEPENDENCIES.md`](../docs/details/DEPENDENCIES.md) | Engineer reference for every system dependency     |
+| Doc                                                               | Purpose                                        |
+| ----------------------------------------------------------------- | ---------------------------------------------- |
+| [`vendor/README.md`](../vendor/README.md)                         | Inventory of vendored libraries                |
+| [`docs/details/FRAMEWORKS.md`](../docs/details/FRAMEWORKS.md)     | Why each framework is vendored                 |
+| [`docs/details/BOOTSTRAP.md`](../docs/details/BOOTSTRAP.md)       | First-run flow and submodule initialization    |
+| [`docs/details/DEPENDENCIES.md`](../docs/details/DEPENDENCIES.md) | Engineer reference for every system dependency |

@@ -98,18 +98,16 @@ python3 ~/.dot/bin/ivm.py start <vm>
 # Check status (should show running)
 python3 ~/.dot/bin/ivm.py status <vm>
 
-# Test suspend (native helper only; will fail with vz)
-python3 ~/.dot/bin/ivm.py suspend <vm>
-
-# Test resume (native helper only)
-python3 ~/.dot/bin/ivm.py resume <vm>
-
 # Stop the VM
 python3 ~/.dot/bin/ivm.py stop <vm>
 
 # Verify stopped
 python3 ~/.dot/bin/ivm.py status <vm>
 ```
+
+The Apple helper does not implement suspend or resume, and the `vz` fallback
+does not support them. See the [helper guide](../bin/apple-vm-helper/README.md)
+before attempting lifecycle operations.
 
 ### Provider Testing
 

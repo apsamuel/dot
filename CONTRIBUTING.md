@@ -12,11 +12,14 @@ Thanks for your interest in improving `dot`. Contributions are welcome in the fo
    git clone https://github.com/<your-username>/dot.git ~/.dot
    ```
 
-2. Run bootstrap to set up your environment:
+2. Preview bootstrap before setting up your environment:
 
    ```bash
-   pushd ~/.dot && source ./scripts/dot-bootstrap.sh
+   cd ~/.dot
+   DRY=1 make dot-bootstrap
    ```
+
+   See the [bootstrap guide](./docs/details/BOOTSTRAP.md) before applying it.
 
 3. Create a branch for your change:
 

@@ -1,100 +1,52 @@
-# applevm-helper
+# Apple VM helper
 
-Native Swift helper for Apple Virtualization.framework VM control.
+The Swift `applevm-helper` executable is an experimental provider selected by
+[`ivm.py`](../ivm.py) when available. It is not a complete native
+Virtualization.framework implementation.
 
-## Building
+> **Warning:** In the current Swift source, only the `list` command initializes
+> the VM manager. The lifecycle commands access that uninitialized manager in
+> a fresh process and cannot be relied on. Do not use this helper as a
+> production VM lifecycle controller.
 
-Requires Xcode command-line tools (macOS 13+).
+## Build
 
-```bash
-cd ~/.dot/bin/apple-vm-helper
-swift build -c release
-```
-
-Binary output: `.build/release/applevm-helper`
-
-## Command Contract
-
-All commands output JSON to stdout. Errors print to stderr and exit with code 1.
-
-### version
-
-Returns helper version.
+The [Swift package](Package.swift) targets macOS 13 or later and Swift tools
+5.9. With the required Apple toolchain installed:
 
 ```bash
-applevm-helper version
-# Output: {"version":"0.1.0-swift"}
+swift build -c release --package-path bin/apple-vm-helper
 ```
 
-### list [--root <dir>]
+The built executable is `bin/apple-vm-helper/.build/release/applevm-helper`.
+The separately checked-in [`bin/applevm-helper`](../applevm-helper) may not
+match a fresh build of the current source.
 
-Discover VM bundles in a root directory and return their status. `--root` is
-optional and defaults to `~/.vmctl/apple` (the standard vmctl Apple VZ location).
+## Current source behavior
 
-```bash
-applevm-helper list
-# equivalent to: applevm-helper list --root ~/.vmctl/apple
-# Output: {"vms":[{"name":"ubuntu","status":"stopped","id":"ubuntu"},...]}
-```
+Successful commands emit JSON; errors are written to stderr. Missing required
+arguments and unknown commands exit with status 2; operational errors use
+status 1.
 
-A child directory of `--root` is treated as a VM bundle only when it looks like
-one — it either has a bundle suffix (`.bundle`, `.vm`, `.vzvm`) or contains a
-recognized marker file (`config.json`, `vm.json`, `.runtime.json`, `disk.img`,
-`AuxiliaryStorage`, or `nvram`). Ordinary folders are ignored, so pointing
-`--root` at a generic directory (e.g. `/`) returns an empty list rather than
-every subfolder.
+| Command                                      | Behavior in current source                                                                                                                                 |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`                                    | Returns the helper version.                                                                                                                                |
+| `list [--root <dir>]`                        | Discovers recognizable VM bundle directories; the default root is `~/.vmctl/apple`.                                                                        |
+| `start --bundle <path> --name <vm>`          | Lifecycle entry point is affected by the manager initialization issue above. Native launch is not implemented; the manager attempts a `vz` launch instead. |
+| `stop --name <vm> [--grace <seconds>]`       | Affected by the initialization issue; the manager's stop implementation relies on a recorded live PID.                                                     |
+| `status --name <vm>`                         | Affected by the initialization issue; the manager checks recorded runtime state and PID.                                                                   |
+| `suspend --name <vm>` / `resume --name <vm>` | Affected by the initialization issue; even with an initialized manager, both operations report that they are not implemented.                              |
 
-### start --bundle <path> --name <vm>
+Bundle discovery accepts directories ending in `.bundle`, `.vm`, or `.vzvm`,
+or containing a recognized marker such as `config.json` or `disk.img`.
+Discovery can update or remove runtime state files when checking processes.
+See [VMRuntime.swift](Sources/VMRuntime.swift) and
+[VMFramework.swift](Sources/VMFramework.swift) for the exact behavior.
 
-Launch a VM bundle and return runtime state.
+## Provider selection
 
-```bash
-applevm-helper start --bundle ~/.vmctl/apple/ubuntu --name ubuntu
-# Output: {"state":"running"}
-```
-
-### stop --name <vm> --grace <seconds>
-
-Stop a running VM with graceful shutdown timeout.
-
-```bash
-applevm-helper stop --name ubuntu --grace 20
-# Output: {"state":"stopped"}
-```
-
-### suspend --name <vm>
-
-Pause a running VM (if supported).
-
-```bash
-applevm-helper suspend --name ubuntu
-# Output: {"state":"suspended"}
-```
-
-### resume --name <vm>
-
-Resume a suspended VM (if supported).
-
-```bash
-applevm-helper resume --name ubuntu
-# Output: {"state":"running"}
-```
-
-### status --name <vm>
-
-Query VM runtime state.
-
-```bash
-applevm-helper status --name ubuntu
-# Output: {"state":"running","detail":null}
-```
-
-## Fallback
-
-If helper is unavailable, `ivm.py` falls back to the `vz` CLI. Use `IVM_APPLE_PROVIDER=vz` to force fallback explicitly.
-
-## Implementation Notes
-
-- This is a scaffolded MVP that parses commands and returns JSON stubs.
-- TODO: Implement actual Virtualization.framework calls.
-- TODO: Add macOS version compatibility checks and feature detection.
+`IVM_APPLE_PROVIDER=swift-native` selects the helper;
+`IVM_APPLE_PROVIDER=vz` selects the separate `vz` CLI provider.
+`IVM_APPLE_HELPER` overrides the helper path. The `vz` provider also does not
+support suspend or resume. Provider selection and error handling are defined
+in [`ivm.py`](../ivm.py).

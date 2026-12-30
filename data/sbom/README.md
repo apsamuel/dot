@@ -4,6 +4,8 @@ A self-contained **VS Code extension** (`apsamuel.vscode-sbom`) that generates S
 
 > 🔬 Powered by [Syft](https://github.com/anchore/syft) for SBOM generation and the [OSV.dev](https://osv.dev) public vulnerability database for scanning.
 
+![A workspace or selected folder is scanned by Syft, parsed into components, optionally queried against OSV and displayed in VS Code](../../docs/images/sbom-flow.svg)
+
 ---
 
 ## ✨ What It Does
@@ -39,9 +41,15 @@ All commands are exposed under the **SBOM** category in the command palette and 
 | ------------------------- | ---------------- | --------------------------------------------------------- |
 | `sbom.syftPath`           | `syft`           | Path to the `syft` binary (override if not on `$PATH`)    |
 | `sbom.outputFormat`       | `cyclonedx-json` | One of `cyclonedx-json`, `spdx-json`, `both`              |
-| `sbom.outputDir`          | `.sbom`          | Workspace-relative directory where SBOM files are written |
-| `sbom.autoScanOnGenerate` | `false`          | Automatically run vulnerability scan after each generate  |
-| `sbom.osvBatchSize`       | `100`            | Number of components per OSV.dev batch request            |
+| `sbom.outputDir`          | `.sbom`          | Output directory relative to the scan target, or absolute |
+| `sbom.autoScanOnGenerate` | `true`           | Automatically run vulnerability scan after each generate  |
+| `sbom.osvBatchSize`       | `50`             | Number of components per OSV.dev batch request            |
+
+Automatic scanning sends package URLs to OSV.dev. Only components with a
+package URL are queried; components without one are not checked. Turn off
+`sbom.autoScanOnGenerate` if you do not want generation to initiate network
+requests. The folder picker selects directories; the Explorer context menu
+also appears on folders.
 
 ---
 
@@ -51,6 +59,7 @@ All commands are exposed under the **SBOM** category in the command palette and 
 cd ~/.dot/data/sbom
 npm install
 npm run compile          # tsc → out/
+npm run lint
 # In VS Code: F5 to launch the Extension Development Host
 ```
 

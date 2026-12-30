@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img" aria-labelledby="title description">
+  <title id="title">Dot shell startup</title>
+  <desc id="description">The zshrc entry point applies terminal guards and loads the static layer, then shell options and sorted dynamic modules. Interactive-only work follows; YAML provides options to the options loader.</desc>
+  <style>
+    .bg { fill: #101722; }
+    .panel { fill: #192532; stroke: #edf3f7; stroke-width: 4; stroke-linejoin: round; }
+    .accent { fill: #203a44; stroke: #75d9e8; stroke-width: 4; stroke-linejoin: round; }
+    .warm { fill: #3a3024; stroke: #f6d37a; stroke-width: 4; stroke-linejoin: round; }
+    .line { fill: none; stroke: #edf3f7; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .guide { fill: none; stroke: #75d9e8; stroke-width: 4; stroke-dasharray: 9 10; stroke-linecap: round; }
+    .title { fill: #edf3f7; font: bold 54px "Comic Sans MS", "Trebuchet MS", sans-serif; }
+    .heading { fill: #edf3f7; font: bold 31px "Comic Sans MS", "Trebuchet MS", sans-serif; }
+    .body { fill: #edf3f7; font: 24px "Trebuchet MS", sans-serif; }
+    .small { fill: #adbbc8; font: 22px "Trebuchet MS", sans-serif; }
+    .tag { fill: #75d9e8; font: bold 23px "Trebuchet MS", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#edf3f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="blue-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#75d9e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1600" height="760"/>
+  <text class="tag" x="66" y="65">DOT / RUNTIME MAP</text>
+  <text class="title" x="66" y="133">One shell, a very orderly entrance.</text>
+  <text class="small" x="68" y="178">Startup order matters. Sourcing bootstrap defines helpers; it does not install.</text>
+  <path class="accent" d="M70 244 Q72 232 87 234 L343 236 Q355 237 354 251 L352 426 Q351 440 337 439 L86 437 Q72 437 70 423 Z"/>
+  <text class="heading" x="93" y="290">1 / zshrc</text>
+  <text class="body" x="93" y="332">Terminal guards</text>
+  <text class="body" x="93" y="368">and environment</text>
+  <text class="small" x="93" y="412">Non-interactive aware</text>
+  <path class="panel" d="M430 244 Q432 234 446 235 L711 233 Q727 233 726 249 L724 426 Q723 440 708 439 L447 438 Q430 439 430 422 Z"/>
+  <text class="heading" x="453" y="290">2 / Static layer</text>
+  <text class="body" x="453" y="332">Logging, foundation,</text>
+  <text class="body" x="453" y="368">SSH and shell helpers</text>
+  <text class="small" x="453" y="412">Explicit source order</text>
+  <path class="panel" d="M802 242 Q805 233 819 234 L1084 235 Q1098 236 1098 250 L1096 425 Q1095 439 1082 439 L818 438 Q802 438 802 423 Z"/>
+  <text class="heading" x="825" y="290">3 / Options</text>
+  <text class="body" x="825" y="332">Apply configured</text>
+  <text class="body" x="825" y="368">ZSH options</text>
+  <text class="small" x="825" y="412">Before dynamic modules</text>
+  <path class="warm" d="M1173 243 Q1174 233 1190 234 L1515 236 Q1530 237 1529 251 L1527 425 Q1526 438 1512 439 L1189 438 Q1174 438 1173 422 Z"/>
+  <text class="heading" x="1197" y="290">4 / Dynamic modules</text>
+  <text class="body" x="1197" y="332">Numbered features</text>
+  <text class="body" x="1197" y="368">loaded in sorted order</text>
+  <text class="small" x="1197" y="412">Some integrations are optional</text>
+  <path class="line" d="M365 336 L416 336" marker-end="url(#arrow)"/>
+  <path class="line" d="M737 336 L788 336" marker-end="url(#arrow)"/>
+  <path class="line" d="M1109 336 L1158 336" marker-end="url(#arrow)"/>
+  <path class="accent" d="M807 546 Q808 535 823 535 L1084 536 Q1096 537 1095 550 L1094 653 Q1093 667 1078 666 L822 664 Q808 664 807 650 Z"/>
+  <text class="heading" x="830" y="587">data/zsh.yaml</text>
+  <text class="small" x="830" y="626">Configuration and options</text>
+  <path class="guide" d="M949 530 L949 456" marker-end="url(#blue-arrow)"/>
+  <path class="line" d="M1181 514 Q1315 493 1517 511"/>
+  <text class="small" x="1184" y="562">Interactive shells compile terminfo</text>
+  <text class="small" x="1184" y="595">and may load secrets or show output.</text>
+  <text class="small" x="68" y="704">Details and exact source order: modules/README.md</text>
+</svg>

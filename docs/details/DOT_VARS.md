@@ -47,7 +47,7 @@ All variables defined, exported, and consumed by the `dot` framework are prefixe
 | [`DOT_OPEN_FILES_LIMIT`](#6-resource-limit-variables)             | Resource Limit | ⚠️ Duplicate of DOT_FILE_DESCRIPTOR_LIMIT |
 | [`DOT_FILE_DESCRIPTOR_LIMIT`](#6-resource-limit-variables)        | Resource Limit | ⚠️ Informational                          |
 | [`DOT_DEPS`](#dot_deps)                                           | External Input | ✅ Active (bootstrap only)                |
-| [`DOT_NVM_INSTALL_LTS`](#dot_nvm_install_lts)                     | External Input | ✅ Active (bootstrap only)                |
+| [`DOT_INSTALL_LANG_DEPS`](#dot_install_lang_deps)                 | External Input | ✅ Active (bootstrap only)                |
 | [`DOT_LIBS_DIR`](#dot_libs_dir)                                   | External Input | ✅ Active (when set)                      |
 | [`DOT_PY_ENSURE_REQUIREMENTS`](#8-python-environment-variables)   | Python         | ✅ Active                                 |
 | [`DOT_PY_FORCE_BASE`](#8-python-environment-variables)            | Python         | ✅ Active                                 |
@@ -222,18 +222,18 @@ These are **not** set by any `modules/` file. They are meant to be set by the ca
 
 - **Consumed in:** `scripts/dot-bootstrap.sh`
 - **Effect:** If set to `1`, forces re-installation of all bootstrap dependencies (brew packages, etc.)
-- **Example:** `DOT_DEPS=1 source scripts/dot-bootstrap.sh`
+- **Example:** `DOT_DEPS=1 ./scripts/dot-bootstrap.sh`
 
-### `DOT_NVM_INSTALL_LTS`
+### `DOT_INSTALL_LANG_DEPS`
 
 - **Consumed in:** `scripts/dot-bootstrap.sh`
-- **Effect:** If set to `1`, installs the LTS version of Node.js via nvm during bootstrap
-- **Example:** `DOT_NVM_INSTALL_LTS=1 source scripts/dot-bootstrap.sh`
+- **Effect:** If set to `1`, installs the configured Python and Node packages during bootstrap
+- **Example:** `DOT_INSTALL_LANG_DEPS=1 ./scripts/dot-bootstrap.sh`
 
 ### `DOT_LIBS_DIR`
 
-- **Consumed in:** [`modules/static/dot.sh`](../../modules/static/dot.sh) — the `dot::static::shell` command sources all `*.sh` files found under this path
-- **Effect:** Allows injecting additional shell libraries into the `dot` environment without modifying the repo
+- **Consumed in:** [`modules/static/foundation.sh`](../../modules/static/foundation.sh) — the dynamic module loader reads numbered shell files from this path
+- **Effect:** Overrides the directory from which dynamic modules are discovered; defaults to `DOT_MODULES`
 - **Example:** `export DOT_LIBS_DIR="$HOME/.local/dot-extras"` in a machine-local rc snippet
 
 ---

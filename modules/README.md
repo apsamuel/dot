@@ -65,15 +65,17 @@ Operational failures return nonzero; optional presentation tools may fall back t
 `zshrc` currently sources the static layer in this exact order:
 
 1. `modules/static/dotenv.sh`
-2. `scripts/dot-bootstrap.sh` (when present)
-3. `modules/static/foundation.sh`
-4. `modules/static/ssh.sh`
-5. `modules/static/limits.sh`
-6. `modules/static/autoload.sh`
-7. `modules/static/dot.sh`
-8. `dot::static::foundation::load-zsh-options` (reads options from `data/zsh.yaml`)
-9. `dot::static::foundation::load-modules` (all dynamic modules below)
-10. `dot::foundation::compile-terminfo`
+2. `modules/static/logging.sh`
+3. `scripts/dot-bootstrap.sh` (when present; sourcing defines functions)
+4. `modules/static/foundation.sh`
+5. `modules/static/ssh.sh`
+6. `modules/static/limits.sh`
+7. `modules/static/autoload.sh`
+8. `modules/static/dot.sh`
+9. `dot::static::foundation::ssh-identities`
+10. `dot::static::foundation::load-zsh-options` (reads options from `data/zsh.yaml`)
+11. `dot::static::foundation::load-modules` (dynamic modules below)
+12. `dot::foundation::compile-terminfo` (interactive shells only)
 
 ## Dynamic Modules (Load Order)
 
@@ -139,6 +141,7 @@ Dynamic modules are discovered using:
 | File                   | Purpose                                                                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `static/dotenv.sh`     | Canonical `DOT_*` path/runtime/feature-flag exports.                                                                            |
+| `static/logging.sh`    | Structured logging helpers loaded before the foundation.                                                                        |
 | `static/foundation.sh` | Foundational functions (`dot::static::foundation::load-zsh-options`, `dot::static::foundation::load-modules`, ssh key helpers). |
 | `static/ssh.sh`        | SSH environment and key helper setup.                                                                                           |
 | `static/limits.sh`     | Shell limit discovery/exports.                                                                                                  |

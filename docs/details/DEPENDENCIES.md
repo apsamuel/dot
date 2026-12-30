@@ -10,19 +10,21 @@ What `dot` expects to find on the host before it can fully express its capabilit
 
 These must exist before [`scripts/dot-bootstrap.sh`](../../scripts/dot-bootstrap.sh) or [`zshrc`](../../zshrc) can succeed.
 
-| Tool      | Why                                                                                                        | Install                                                  |
-| --------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `bash`    | Bootstrap is bash 3.2-compatible                                                                           | macOS ships `/bin/bash` 3.2; `brew install bash` for 5.x |
-| `zsh`     | Login shell `dot` configures                                                                               | macOS ships `/bin/zsh`; `brew install zsh`               |
-| `git`     | Submodule sync, secrets, fugitive, half the modules                                                        | `xcode-select --install` (macOS) or `brew install git`   |
-| `curl`    | Brew installer, `dot::node::get`, fzf, secrets fetch                                                       | macOS ships `curl`                                       |
-| `jq`      | Brew JSON parsing in [`modules/000-a-homebrew.sh`](../../modules/000-a-homebrew.sh), `brew info` consumers | `brew install jq` (in [Brewfile](../../data/Brewfile))   |
-| `yq`      | Reads [`data/zsh.yaml`](../../data/zsh.yaml) at every shell start (theme, plugins, language versions)      | `brew install yq` (in [Brewfile](../../data/Brewfile))   |
-| `brew`    | All Tier 1/2 installs flow through it                                                                      | `bash bin/brew-bootstrap.sh install`                     |
-| `tmux`    | [`check_omtmux`](../../scripts/dot-bootstrap.sh) provisions plugin git submodules (no TPM)                 | `brew install tmux`                                      |
-| Xcode CLT | `/usr/bin/git`, `swift build` for [`bin/applevm-helper`](../../bin/apple-vm-helper/)                       | `xcode-select --install`                                 |
+| Tool      | Why                                                                                                   | Install                                                  |
+| --------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `bash`    | Bootstrap is bash 3.2-compatible                                                                      | macOS ships `/bin/bash` 3.2; `brew install bash` for 5.x |
+| `zsh`     | Login shell `dot` configures                                                                          | macOS ships `/bin/zsh`; `brew install zsh`               |
+| `git`     | Submodule sync, secrets, fugitive, half the modules                                                   | `xcode-select --install` (macOS) or `brew install git`   |
+| `curl`    | Brew installer, `dot::node::get`, fzf, secrets fetch                                                  | macOS ships `curl`                                       |
+| `jq`      | Brew JSON parsing in [`modules/000-a-brew.sh`](../../modules/000-a-brew.sh), `brew info` consumers    | `brew install jq` (in [Brewfile](../../data/Brewfile))   |
+| `yq`      | Reads [`data/zsh.yaml`](../../data/zsh.yaml) at every shell start (theme, plugins, language versions) | `brew install yq` (in [Brewfile](../../data/Brewfile))   |
+| `brew`    | All Tier 1/2 installs flow through it                                                                 | `bash bin/brew-bootstrap.sh install`                     |
+| `tmux`    | [`check_omtmux`](../../scripts/dot-bootstrap.sh) provisions plugin git submodules (no TPM)            | `brew install tmux`                                      |
+| Xcode CLT | `/usr/bin/git`, `swift build` for [`bin/applevm-helper`](../../bin/apple-vm-helper/)                  | `xcode-select --install`                                 |
 
-The [`Brewfile`](../../data/Brewfile) intentionally lists only `yq` and `jq` — everything else is either OS-shipped, installed by sub-bootstrappers, or feature-gated and looked up via `command -v`.
+The generated [Brewfile](../../data/Brewfile) is derived from
+[`.dependencies.yml`](../../.dependencies.yml). See the [data guide](../../data/README.md)
+and root Makefile for regeneration.
 
 ---
 
@@ -34,11 +36,11 @@ Each tool below is **assumed present**. If missing, [`preflight`](../../scripts/
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | `bash`    | [`scripts/dot-bootstrap.sh`](../../scripts/dot-bootstrap.sh) shebang; bash 3.2 syntax preserved                                                                                                                             | Script will not execute                   |
 | `zsh`     | [`zshrc`](../../zshrc), every `modules/*.sh`                                                                                                                                                                                | `dot` is a no-op in any other shell       |
-| `git`     | [`scripts/submodule-sync.sh`](../../scripts/submodule-sync.sh), [`bin/git-*`](../../bin/), `vim-fugitive`, `gitsigns`                                                                                                       | Submodules cannot be fetched              |
+| `git`     | [`scripts/dot-submodule-sync.sh`](../../scripts/dot-submodule-sync.sh), [`bin/git-*`](../../bin/), `vim-fugitive`, `gitsigns`                                                                                               | Submodules cannot be fetched              |
 | `curl`    | [`bin/brew-bootstrap.sh`](../../bin/brew-bootstrap.sh), [`modules/001-d-node.sh`](../../modules/001-d-node.sh) `dot::node::get`, secret loaders                                                                             | Cannot install Homebrew or fetch tarballs |
-| `jq`      | [`modules/000-a-homebrew.sh`](../../modules/000-a-homebrew.sh), [`modules/999-a-terminal.sh`](../../modules/999-a-terminal.sh) (fzf cellar lookup)                                                                          | Brew helpers and fzf wiring break         |
+| `jq`      | [`modules/000-a-brew.sh`](../../modules/000-a-brew.sh), [`modules/999-a-terminal.sh`](../../modules/999-a-terminal.sh) (fzf cellar lookup)                                                                                  | Brew helpers and fzf wiring break         |
 | `yq`      | [`zshrc`](../../zshrc), [`modules/001-d-python.sh`](../../modules/001-d-python.sh), [`modules/001-d-node.sh`](../../modules/001-d-node.sh), [`modules/000-a-output.sh`](../../modules/000-a-output.sh) `dot::output::quote` | Theme + plugin list cannot be resolved    |
-| `brew`    | [`modules/000-a-homebrew.sh`](../../modules/000-a-homebrew.sh) `eval shellenv`, every `brew*` helper                                                                                                                        | Tier 1+ installs unavailable              |
+| `brew`    | [`modules/000-a-brew.sh`](../../modules/000-a-brew.sh) `eval shellenv`, brew helpers                                                                                                                                        | Tier 1+ installs unavailable              |
 | `tmux`    | [`check_omtmux`](../../scripts/dot-bootstrap.sh), [`modules/001-a-tmux.sh`](../../modules/001-a-tmux.sh)                                                                                                                    | Plugin submodules are not checked out     |
 | Xcode CLT | [`bin/apple-vm-helper/`](../../bin/apple-vm-helper/), `git`                                                                                                                                                                 | Apple VM helper cannot be built           |
 
@@ -206,8 +208,10 @@ brew install --cask font-meslo-lg-nerd-font
 
 ## ☁️ Optional services
 
-- **iCloud Drive** — when `~/Library/Mobile Documents/com~apple~CloudDocs` exists, [`check_cloud`](../../scripts/dot-bootstrap.sh) symlinks it as `~/iCloud` and `dot` uses `$ICLOUD/dot/` for splash images, override Brewfiles, and shared secrets. Disable: leave iCloud off; the bootstrap step will warn and continue with local-only data.
-- **GitHub SSH agent** — [`scripts/submodule-sync.sh`](../../scripts/submodule-sync.sh) auto-rewrites SSH submodule URLs to HTTPS when no agent is loaded, but having a key loaded is faster.
+- **iCloud Drive** — [`check_cloud`](../../scripts/dot-bootstrap.sh) links the
+  local iCloud Drive directory as `~/iCloud` when present. The full bootstrap
+  stops if that directory is missing.
+- **GitHub SSH agent** — see the [submodule manager](../../scripts/README.md#-ssh--https-rewriting) for its SSH-to-HTTPS fallback.
 
 ---
 
@@ -215,7 +219,7 @@ brew install --cask font-meslo-lg-nerd-font
 
 ### Apple Silicon vs Intel vs Linuxbrew
 
-[`modules/000-a-homebrew.sh`](../../modules/000-a-homebrew.sh) selects the prefix from `$OPERATING_SYSTEM` × `$CPU_ARCHITECTURE`:
+[`modules/000-a-brew.sh`](../../modules/000-a-brew.sh) handles Homebrew setup for different platforms:
 
 | OS / arch           | Homebrew prefix              | Notes                                                            |
 | ------------------- | ---------------------------- | ---------------------------------------------------------------- |
@@ -223,7 +227,8 @@ brew install --cask font-meslo-lg-nerd-font
 | macOS x86_64 / i386 | `/usr/local`                 | Intel Macs and Rosetta shells                                    |
 | Linux               | `/home/linuxbrew/.linuxbrew` | Best-effort; macOS-specific modules guard with capability checks |
 
-The Brewfile is also resolved per-arch by `resolveBrewfilePath` — it looks for `${ICLOUD}/dot/Brewfile.${arch}` before falling back to `data/Brewfile`. Keep arch-specific package overrides in iCloud, the canonical minimal list in the repo.
+`resolveBrewfilePath` defaults to the in-repository `data/Brewfile` and accepts
+an explicit path override.
 
 ### Rosetta caveats
 

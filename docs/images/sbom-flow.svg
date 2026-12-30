@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" role="img" aria-labelledby="title description">
+  <title id="title">SBOM generation and vulnerability scanning</title>
+  <desc id="description">VS Code invokes Syft on a workspace or selected folder, writes and parses CycloneDX or SPDX JSON, optionally sends package URLs in batches to OSV, and presents the resulting components and vulnerabilities.</desc>
+  <style>
+    .bg { fill: #101722; }
+    .panel { fill: #192532; stroke: #edf3f7; stroke-width: 4; stroke-linejoin: round; }
+    .accent { fill: #203a44; stroke: #75d9e8; stroke-width: 4; stroke-linejoin: round; }
+    .warm { fill: #3a3024; stroke: #f6d37a; stroke-width: 4; stroke-linejoin: round; }
+    .line { fill: none; stroke: #edf3f7; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .title { fill: #edf3f7; font: bold 54px "Comic Sans MS", "Trebuchet MS", sans-serif; }
+    .heading { fill: #edf3f7; font: bold 31px "Comic Sans MS", "Trebuchet MS", sans-serif; }
+    .body { fill: #edf3f7; font: 24px "Trebuchet MS", sans-serif; }
+    .small { fill: #adbbc8; font: 22px "Trebuchet MS", sans-serif; }
+    .tag { fill: #75d9e8; font: bold 23px "Trebuchet MS", sans-serif; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#edf3f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1600" height="680"/>
+  <text class="tag" x="66" y="65">DOT / SBOM EXTENSION</text>
+  <text class="title" x="66" y="133">From files to findings.</text>
+  <text class="small" x="68" y="178">A local inventory, with an optional trip to OSV.dev.</text>
+  <path class="accent" d="M66 248 Q68 236 84 237 L366 238 Q380 239 380 253 L378 430 Q378 444 362 443 L83 441 Q67 441 66 427 Z"/>
+  <text class="heading" x="91" y="292">1 / Choose</text>
+  <text class="body" x="91" y="335">Workspace or folder</text>
+  <text class="small" x="91" y="385">Run from VS Code</text>
+  <path class="panel" d="M448 248 Q449 237 464 237 L746 239 Q761 239 760 254 L758 430 Q757 444 744 443 L465 442 Q449 442 448 428 Z"/>
+  <text class="heading" x="473" y="292">2 / Generate</text>
+  <text class="body" x="473" y="335">Syft writes JSON</text>
+  <text class="small" x="473" y="385">CycloneDX, SPDX or both</text>
+  <path class="warm" d="M830 247 Q831 237 845 237 L1127 239 Q1142 239 1141 253 L1139 430 Q1138 444 1125 443 L846 442 Q830 442 830 428 Z"/>
+  <text class="heading" x="855" y="292">3 / Scan</text>
+  <text class="body" x="855" y="335">Optional OSV requests</text>
+  <text class="small" x="855" y="385">Only package URLs are sent</text>
+  <path class="accent" d="M1211 248 Q1212 236 1228 237 L1514 239 Q1529 240 1528 254 L1526 429 Q1525 443 1511 443 L1227 442 Q1211 441 1211 428 Z"/>
+  <text class="heading" x="1236" y="292">4 / Explore</text>
+  <text class="body" x="1236" y="335">Components and</text>
+  <text class="body" x="1236" y="369">vulnerabilities</text>
+  <text class="small" x="1236" y="412">Tree view and panel</text>
+  <path class="line" d="M391 341 L435 341" marker-end="url(#arrow)"/>
+  <path class="line" d="M772 341 L817 341" marker-end="url(#arrow)"/>
+  <path class="line" d="M1152 341 L1198 341" marker-end="url(#arrow)"/>
+  <path class="line" d="M70 522 Q350 510 750 521"/>
+  <text class="body" x="70" y="568">Automatic OSV scanning is on by default.</text>
+  <text class="small" x="70" y="610">Disable it in settings to keep generation from sending package URLs to OSV.</text>
+</svg>

@@ -8,7 +8,7 @@ Nope. `dot` is **configuration** layered on top of well-maintained, _vendored_ f
 
 > **Why vendor everything as submodules?**
 
-🛡️ Reproducibility. Upstream projects rename, move, archive, and break. By pinning a SHA, every machine that runs `dot` gets the _exact_ same plugin set. Updates are explicit, opt-in actions through [`scripts/submodule-sync.sh`](../scripts/README.md).
+🛡️ Reproducibility. Upstream projects rename, move, archive, and break. Submodule revisions are pinned in Git. Updates are explicit, opt-in actions through [`scripts/dot-submodule-sync.sh`](../scripts/README.md).
 
 > **What's the YAML file for?**
 
@@ -20,15 +20,15 @@ Nope. `dot` is **configuration** layered on top of well-maintained, _vendored_ f
 
 > **What does `dot-bootstrap.sh` actually do?**
 
-Installs dependencies via Homebrew (incl. `yq`, `gh`), initialises every submodule under `vendor/`, symlinks `zshrc` → `~/.zshrc`, builds the Apple VM helper if Xcode is present, and (optionally) installs language deps from `data/zsh.yaml`. Walk-through: [BOOTSTRAP.md](./details/BOOTSTRAP.md).
+It runs dependency, submodule and configuration steps and can optionally
+install language packages from `data/zsh.yaml`. Walk-through:
+[BOOTSTRAP.md](./details/BOOTSTRAP.md).
 
 > **Can I preview what bootstrap will do without changing anything?**
 
 Yes — that's exactly what `DOT_DRY_RUN` is for:
 
 ```bash
-DOT_DRY_RUN=1 source ./scripts/dot-bootstrap.sh
-# or
 ./scripts/dot-bootstrap.sh -n
 ```
 
@@ -36,13 +36,13 @@ Every action is printed instead of executed.
 
 > **I forgot `--recurse-submodules` when cloning. Now what?**
 
-Run [`scripts/submodule-sync.sh init`](../scripts/README.md). It fetches every root submodule **and** every nested submodule under `vendor/oh-my-zsh/custom/` in parallel.
+Run [`scripts/dot-submodule-sync.sh init`](../scripts/README.md). It initializes root and nested submodules.
 
 > **How do I keep the vendored projects up to date?**
 
 ```bash
-./scripts/submodule-sync.sh update     # pull latest tracked branches
-./scripts/submodule-sync.sh status     # see what changed
+./scripts/dot-submodule-sync.sh update     # pull latest tracked branches
+./scripts/dot-submodule-sync.sh status     # see what changed
 ```
 
 > **Do I need Homebrew?**
@@ -66,10 +66,11 @@ Partially. Core ZSH modules work on any ZSH 5.8+. macOS-specific modules are gua
 Use the headless profile:
 
 ```bash
-ZDOTDIR="$HOME/.dot/data/configs/automation" zsh
+ZDOTDIR="$HOME/.dot/data/configs/automation" zsh -i
 ```
 
-It disables `p10k`, splashes, plugin loading, and the language envs. See [`data/configs/automation/README.md`](../data/configs/automation/README.md).
+The interactive profile skips the full module chain and configures selected
+tool paths without prompt decoration. See [`data/configs/automation/README.md`](../data/configs/automation/README.md).
 
 ---
 
@@ -85,9 +86,11 @@ A self-contained VS Code extension that wraps [Syft](https://github.com/anchore/
 
 > **What does `vmctl backends` show for Apple?**
 
-If Apple is `no`, neither the native `applevm-helper` nor the `vz` CLI is on `$PATH`. Either:
+Apple availability depends on the selected provider and executable paths. See
+the [helper guide](../bin/apple-vm-helper/README.md) for limitations before
+choosing a provider:
 
-- 🥇 **Native (recommended):** build [`bin/apple-vm-helper`](../bin/apple-vm-helper/README.md) (requires Xcode).
+- 🥇 **Experimental helper:** build [`bin/apple-vm-helper`](../bin/apple-vm-helper/README.md) (requires the Apple toolchain).
 - 🥈 **Fallback:** `brew install Code-Hex/tap/vz`.
 
 > **Force the native helper:**
@@ -96,9 +99,11 @@ If Apple is `no`, neither the native `applevm-helper` nor the `vz` CLI is on `$P
 IVM_APPLE_PROVIDER=swift-native python3 ~/.dot/bin/ivm.py <command>
 ```
 
-> **Why are `suspend` / `resume` not available with vz?**
+> **Are Apple VM suspend and resume available?**
 
-The vz CLI doesn't expose pause/resume. Only the native helper does.
+The `vz` provider does not support them, and the Swift helper does not
+implement them. The [helper guide](../bin/apple-vm-helper/README.md) also
+documents a lifecycle initialization limitation.
 
 ---
 
